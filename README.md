@@ -9,7 +9,7 @@ entry points; it does not implement the full pysam API. Start with one read path
 and compare the fields your analysis consumes.
 
 [Migration guide](MIGRATION.md) · [Packaging and platforms](PACKAGING.md) ·
-[Examples](examples/) · [Cheerful Duck Research](https://cheerfulduck.com/research)
+[Examples](examples/) · [Bunsen](https://bunsen.science/)
 
 ## Install
 
@@ -152,7 +152,7 @@ Use [the migration guide](MIGRATION.md) to structure a comparison and
 should include versions, the command or Python call, expected and observed
 fields, and a small shareable fixture.
 
-[Cheerful Duck Research](https://cheerfulduck.com/research) collects our
+[Bunsen](https://bunsen.science/) collects our
 bioinformatics investigations and reproducible corrections. Bamboo's test suite
 and your own workflow comparisons remain the evidence for a migration decision.
 

@@ -156,4 +156,4 @@ Before switching production pipelines:
    outputs agree. Keep the original route for unsupported interfaces.
 
 For related investigations and reproducible examples, see
-[Cheerful Duck Research](https://cheerfulduck.com/research).
+[Bunsen](https://bunsen.science/).
