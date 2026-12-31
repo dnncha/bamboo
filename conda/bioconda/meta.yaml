@@ -59,7 +59,7 @@ test:
     - python -c "from bamboo.compat import pysam"
 
 about:
-  home: https://github.com/donncha/bamboo
+  home: https://github.com/dnncha/bamboo
   license: MIT
   license_family: MIT
   license_file: LICENSE
@@ -67,8 +67,8 @@ about:
   description: |
     Bamboo provides fast, pysam-compatible BAM/CRAM/VCF reading with native
     Arrow columnar export for modern genomics workflows.
-  dev_url: https://github.com/donncha/bamboo
-  doc_url: https://github.com/donncha/bamboo/blob/main/MIGRATION.md
+  dev_url: https://github.com/dnncha/bamboo
+  doc_url: https://github.com/dnncha/bamboo/blob/main/MIGRATION.md
 
 extra:
   recipe-maintainers:

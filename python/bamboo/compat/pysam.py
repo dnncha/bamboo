@@ -18,9 +18,10 @@ See MIGRATION.md for the full mapping table and validation checklist.
 
 from __future__ import annotations
 
+from typing import Any
+
 from bamboo import AlignedSegment, AlignmentFile, read_bam_table, read_columns
 
-# Historical pysam aliases
 Samfile = AlignmentFile
 AlignedRead = AlignedSegment
 
@@ -28,7 +29,7 @@ AlignedRead = AlignedSegment
 def alignment_count(filename: str) -> int:
     """Count alignments in a BAM (``samtools view -c`` equivalent)."""
     with AlignmentFile(filename) as bam:
-        return bam.count()
+        return int(bam.count())
 
 
 def read_alignment_columns(
@@ -38,7 +39,7 @@ def read_alignment_columns(
     tags: list[str] | None = None,
     region: str | None = None,
     min_mapq: int | None = None,
-):
+) -> Any:
     """Fast columnar read — Bamboo's preferred path over record iteration."""
     return read_columns(
         filename,

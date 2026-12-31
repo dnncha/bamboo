@@ -5,8 +5,8 @@ from __future__ import annotations
 import shutil
 import subprocess
 import tempfile
+from collections.abc import Callable
 from pathlib import Path
-from typing import Callable
 
 import pyarrow as pa
 
@@ -223,10 +223,12 @@ def task_write_roundtrip(path: Path, backend: str) -> Callable[[], int]:
         def run() -> int:
             with tempfile.TemporaryDirectory() as tmp:
                 out_path = Path(tmp) / "roundtrip.bam"
-                with bm.AlignmentFile(str(path)) as src:
-                    with bm.AlignmentFile(str(out_path), "wb", template=src) as out:
-                        for read in src:
-                            out.write(read)
+                with (
+                    bm.AlignmentFile(str(path)) as src,
+                    bm.AlignmentFile(str(out_path), "wb", template=src) as out,
+                ):
+                    for read in src:
+                        out.write(read)
                 with bm.AlignmentFile(str(out_path)) as copied:
                     return copied.count()
 
@@ -240,10 +242,12 @@ def task_write_roundtrip(path: Path, backend: str) -> Callable[[], int]:
                 out_path = Path(tmp) / "roundtrip.bam"
                 with pysam.AlignmentFile(str(path), "rb") as template_src:
                     header = template_src.header
-                with pysam.AlignmentFile(str(out_path), "wb", header=header) as out:
-                    with pysam.AlignmentFile(str(path), "rb") as src:
-                        for read in src:
-                            out.write(read)
+                with (
+                    pysam.AlignmentFile(str(out_path), "wb", header=header) as out,
+                    pysam.AlignmentFile(str(path), "rb") as src,
+                ):
+                    for read in src:
+                        out.write(read)
                 with pysam.AlignmentFile(str(out_path), "rb") as copied:
                     return sum(1 for _ in copied)
 
