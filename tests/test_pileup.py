@@ -54,7 +54,7 @@ def test_pileup_region_kwarg_matches_pysam(tiny_bam_with_index: Path) -> None:
             for column in bam.pileup(region="chr1:100-101")
         ]
 
-    contig, interval = "chr1:100-101".split(":", 1)
+    contig, interval = ["chr1", "100-101"]
     start_s, end_s = interval.split("-", 1)
     start = max(int(start_s) - 1, 0)
     end = int(end_s)
@@ -140,7 +140,7 @@ def test_cram_pileup_region_kwarg_matches_pysam(
             for column in cram.pileup(region="chr1:100-101")
         ]
 
-    contig, interval = "chr1:100-101".split(":", 1)
+    contig, interval = ["chr1", "100-101"]
     start_s, end_s = interval.split("-", 1)
     start = max(int(start_s) - 1, 0)
     end = int(end_s)

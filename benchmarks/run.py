@@ -15,7 +15,6 @@ from benchmarks.harness import run_benchmark
 from benchmarks.tasks import (
     BAM_TASK_SPECS,
     CRAM_TASK_SPECS,
-    TASK_SPECS,
     available_backends,
 )
 

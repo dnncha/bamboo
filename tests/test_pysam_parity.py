@@ -149,17 +149,21 @@ def test_write_roundtrip_matches_pysam(tiny_bam_path: Path, tmp_path: Path) -> N
     bamboo_out = tmp_path / "bamboo_copy.bam"
     pysam_out = tmp_path / "pysam_copy.bam"
 
-    with bamboo.AlignmentFile(str(tiny_bam_path)) as src:
-        with bamboo.AlignmentFile(str(bamboo_out), "wb", template=src) as out:
-            for read in src:
-                out.write(read)
+    with (
+        bamboo.AlignmentFile(str(tiny_bam_path)) as src,
+        bamboo.AlignmentFile(str(bamboo_out), "wb", template=src) as out,
+    ):
+        for read in src:
+            out.write(read)
 
     with pysam.AlignmentFile(str(tiny_bam_path), "rb") as template_src:
         header = template_src.header.to_dict()
-    with pysam.AlignmentFile(str(pysam_out), "wb", header=header) as out:
-        with pysam.AlignmentFile(str(tiny_bam_path), "rb") as src:
-            for read in src:
-                out.write(read)
+    with (
+        pysam.AlignmentFile(str(pysam_out), "wb", header=header) as out,
+        pysam.AlignmentFile(str(tiny_bam_path), "rb") as src,
+    ):
+        for read in src:
+            out.write(read)
 
     assert _bamboo_rows(bamboo_out) == _pysam_rows(pysam_out)
     assert _bamboo_rows(bamboo_out) == _bamboo_rows(tiny_bam_path)

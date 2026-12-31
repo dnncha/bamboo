@@ -11,9 +11,8 @@ resolver = "2"
 [workspace.package]
 edition = "2021"
 license = "MIT"
-repository = "https://github.com/donncha/bamboo"
+repository = "https://github.com/dnncha/bamboo"
 version = "0.1.0"
-description = "High-performance HTS data library for Python"
 authors = ["Bamboo Contributors"]
 
 [profile.release]

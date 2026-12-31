@@ -46,7 +46,7 @@ def test_read_bam_table_exports_arrow(tiny_bam_path: Path) -> None:
 
 
 def test_alignment_file_to_arrow(tiny_bam_path: Path) -> None:
-    pa = pytest.importorskip("pyarrow")
+    pytest.importorskip("pyarrow")
 
     with bamboo.AlignmentFile(str(tiny_bam_path)) as bam:
         table = bam.to_arrow(columns=["qname", "rname", "pos"], min_mapq=30)
@@ -58,11 +58,13 @@ def test_alignment_file_to_arrow(tiny_bam_path: Path) -> None:
 def test_alignment_file_write_round_trip(tiny_bam_path: Path, tmp_path: Path) -> None:
     out_path = tmp_path / "copy.bam"
 
-    with bamboo.AlignmentFile(str(tiny_bam_path)) as src:
-        with bamboo.AlignmentFile(str(out_path), "wb", template=src) as out:
-            assert out.mode == "wb"
-            for read in src:
-                out.write(read)
+    with (
+        bamboo.AlignmentFile(str(tiny_bam_path)) as src,
+        bamboo.AlignmentFile(str(out_path), "wb", template=src) as out,
+    ):
+        assert out.mode == "wb"
+        for read in src:
+            out.write(read)
 
     with bamboo.AlignmentFile(str(out_path)) as copied:
         assert copied.count() == 2
@@ -107,8 +109,8 @@ def test_pysam_compat_imports(tiny_bam_path: Path) -> None:
 
 
 def test_to_polars_helper(tiny_bam_path: Path) -> None:
-    pl = pytest.importorskip("polars")
-    pa = pytest.importorskip("pyarrow")
+    pytest.importorskip("polars")
+    pytest.importorskip("pyarrow")
 
     table = bamboo.read_bam_table(str(tiny_bam_path), columns=["qname", "mapq"])
     df = bamboo.to_polars(table)

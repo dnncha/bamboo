@@ -18,7 +18,7 @@ Requires: bamboo, pyarrow. Optional: polars (falls back to printing Arrow table)
 from __future__ import annotations
 
 import argparse
-import sys
+import importlib.util
 from pathlib import Path
 
 import bamboo as bm
@@ -54,9 +54,7 @@ def _load_region_table(
 
 
 def _summarize(table) -> dict[str, object]:
-    try:
-        import polars as pl
-    except ImportError:
+    if importlib.util.find_spec("polars") is None:
         return {"arrow_rows": table.num_rows, "arrow_columns": table.column_names}
 
     df = bm.to_polars(table)

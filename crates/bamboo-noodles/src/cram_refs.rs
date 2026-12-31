@@ -113,7 +113,6 @@ mod tests {
     use super::*;
     use crate::fixtures::{tiny_fasta_path, write_tiny_fasta, write_tiny_fasta_index};
     use crate::header_util::header_from_references;
-    use bamboo_core::FetchRegion;
     use tempfile::tempdir;
 
     #[test]

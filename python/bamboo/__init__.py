@@ -10,6 +10,7 @@ from __future__ import annotations
 __version__ = "0.1.0"
 
 try:
+    from bamboo import compat
     from bamboo._bamboo import (  # type: ignore[attr-defined]
         AlignedSegment,
         AlignmentFile,
@@ -17,18 +18,17 @@ try:
         CramFile,
         VariantFile,
         VariantRecord,
-        __version__ as _rust_version,
+        htslib_available,
+        pileup_available,
+        primary_backend,
         read_bam_table,
         read_bcf_table,
         read_columns,
         read_cram_columns,
         read_vcf_table,
         scan_bam_table,
-        pileup_available,
-        htslib_available,
-        primary_backend,
     )
-    from bamboo import compat
+    from bamboo._bamboo import __version__ as _rust_version
     from bamboo.arrow import to_pandas, to_polars
 except ImportError:
     AlignedSegment = None  # type: ignore[assignment,misc]
@@ -55,23 +55,23 @@ if _rust_version is not None:
     __version__ = _rust_version
 
 __all__ = [
-    "__version__",
     "AlignedSegment",
     "AlignmentFile",
     "AlignmentIterator",
     "CramFile",
     "VariantFile",
     "VariantRecord",
+    "__version__",
     "compat",
+    "htslib_available",
+    "pileup_available",
+    "primary_backend",
     "read_bam_table",
     "read_bcf_table",
     "read_columns",
     "read_cram_columns",
     "read_vcf_table",
     "scan_bam_table",
-    "to_polars",
     "to_pandas",
-    "pileup_available",
-    "htslib_available",
-    "primary_backend",
+    "to_polars",
 ]
